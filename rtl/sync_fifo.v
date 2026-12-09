@@ -6,7 +6,8 @@ module sync_fifo #(
     parameter integer DEPTH    = `FIFO_DEPTH,
     parameter integer ADDR_W   = `FIFO_ADDR_W,
     parameter integer AF_LEVEL = `FIFO_AF_LEVEL,
-    parameter integer AE_LEVEL = `FIFO_AE_LEVEL
+    parameter integer AE_LEVEL = `FIFO_AE_LEVEL,
+    parameter integer COLL_POLICY = `FIFO_COLL_POLICY
 ) (
     input  wire                 clk,
     input  wire                 rst_n,
@@ -46,7 +47,8 @@ module sync_fifo #(
     fifo_mem #(
         .DATA_W(DATA_W),
         .DEPTH (DEPTH),
-        .ADDR_W(ADDR_W)
+        .ADDR_W(ADDR_W),
+        .COLL_POLICY(COLL_POLICY)
     ) u_mem (
         .clk   (clk),
         .we    (we),

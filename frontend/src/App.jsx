@@ -15,6 +15,7 @@ const NAV = [
   ["/", "器件一览"],
   ["/wave", "波形节选"],
   ["/scoreboard", "读写对拍"],
+  ["/collision", "同址冲突拍"],
   ["/flags", "满空灯位"],
   ["/levels", "水位刻度"],
   ["/synth", "综合体检"],
@@ -122,6 +123,11 @@ function ScorePage() {
   return <Board title="读写对拍" data={data} err={err} busy={busy} onRefresh={load} />;
 }
 
+function CollisionPage() {
+  const { data, err, busy, load } = useUi("/api/collision");
+  return <Board title="同址冲突拍" data={data} err={err} busy={busy} onRefresh={load} />;
+}
+
 function FlagsPage() {
   const { data, err, busy, load } = useUi("/api/flags");
   return <Board title="满空灯位" data={data} err={err} busy={busy} onRefresh={load} />;
@@ -207,6 +213,7 @@ export default function App() {
         <Route path="/" element={<CatalogPage />} />
         <Route path="/wave" element={<WavePage />} />
         <Route path="/scoreboard" element={<ScorePage />} />
+        <Route path="/collision" element={<CollisionPage />} />
         <Route path="/flags" element={<FlagsPage />} />
         <Route path="/levels" element={<LevelsPage />} />
         <Route path="/synth" element={<SynthPage />} />

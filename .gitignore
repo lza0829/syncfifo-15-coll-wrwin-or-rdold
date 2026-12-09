@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+data/runs/*
+!data/runs/.gitkeep
+frontend/node_modules/
+frontend/dist/

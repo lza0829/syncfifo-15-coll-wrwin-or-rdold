@@ -1,0 +1,7 @@
+{
+  "name": "见旧",
+  "coll_policy": 0,
+  "compile_flag": "",
+  "summary": "同址同拍读口当拍等于冲突前旧值，新值只在之后的读见到",
+  "fixtures": "data/fixtures/coll_levels.txt"
+}

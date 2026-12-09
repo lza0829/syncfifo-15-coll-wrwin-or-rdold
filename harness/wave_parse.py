@@ -38,3 +38,19 @@ def sim_banner() -> str:
     if "TB_FAIL" in text:
         return "TB_FAIL"
     return "无"
+
+
+def queue_rows() -> list[list[str]]:
+    """Queue-pair regression under both disciplines (different-address only)."""
+    rows: list[list[str]] = []
+    for name, label in (("coll_queue_rd_old", "见旧"), ("coll_queue_wr_win", "见新")):
+        path = RUNS / f"{name}.log"
+        text = path.read_text(encoding="utf-8", errors="replace") if path.is_file() else ""
+        if "QUEUE_PASS" in text:
+            state = "过"
+        elif "QUEUE_FAIL" in text:
+            state = "失败"
+        else:
+            state = "待跑"
+        rows.append([label, "甲乙异址对拍", state])
+    return rows

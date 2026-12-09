@@ -1,0 +1,7 @@
+{
+  "name": "见新",
+  "coll_policy": 1,
+  "compile_flag": "-DCOLL_PRIMARY=1",
+  "summary": "同址同拍读口当拍等于当拍写入的新值",
+  "fixtures": "data/fixtures/coll_levels.txt"
+}

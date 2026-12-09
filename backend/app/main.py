@@ -74,6 +74,11 @@ def api_levels():
     return ui_only(suite.level_view())
 
 
+@app.get("/api/collision")
+def api_collision():
+    return ui_only(suite.collision_view())
+
+
 @app.post("/api/synth")
 def api_synth():
     return ui_only(suite.run_synth())
